@@ -26,6 +26,10 @@ These are offline results. [MicroLens-1M](https://github.com/westlake-repl/Micro
 
 ## Try the reranker
 
+Open [`docs/index.html`](docs/index.html) in a browser from a local copy of the repository. Pick two different topics to see which clips move, leave or enter the top three. No install, GPU or dataset download is needed.
+
+The same example is available on the command line:
+
 ```sh
 python3 demo.py --more travel --less gaming
 ```
