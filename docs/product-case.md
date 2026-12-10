@@ -12,10 +12,10 @@ The prototype holds the candidate budget at six and the feed at four clips. The 
 | Topic already present | The original pool already includes two cooking clips. Both strategies show those two clips after reranking. | Start with reranking when the pool already has enough relevant candidates. |
 | Limited supply | The only design clip enters the expanded pool, but does not make the feed at the fixed weight. The expanded feed shows three gaming clips versus two with reranking alone. | Do not reserve slots unconditionally. Check both available supply and what actually reaches the feed. |
 
-The scores and topic labels in this page are constructed. They show behaviour under controlled inputs, not estimates of viewer behaviour. The 65/35 score and two reserved slots are prototype settings, not optimised production parameters.
+The prototype gives history 65% of the reranking score and the current request 35%.
 
 ## What I would measure next
 
-The [offline experiments](experiments.md) compared title, cover and behaviour signals and found no clear new-user gain from adding covers. A separate validation diagnostic also found that only 13 of 120 next historical interactions reached the candidate pool. That is a reason to inspect availability early, not evidence that a new candidate source improves satisfaction.
+The [offline experiments](experiments.md) showed no clear gain from adding covers for new users. Since only 13 of 120 next interactions reached the candidate pool in one validation check, I would look at what lands in the shortlist before tuning the reranker again.
 
-For the next evaluation, I would compare history retrieval plus reranking against request-aware retrieval plus the same reranker. I would collect separately judged topic matches, keep the candidate budget fixed, and report results separately for requests already represented in the pool, missing from the pool and limited by content supply. The primary measure is requested-topic clips in the top positions; unwanted-topic exposure is a guardrail alongside historical ranking relevance. For a live pilot, I would also check quick skips and negative feedback after the request before making any claim about engagement or retention.
+For the next test, I would give both strategies the same shortlist size and reranker, then have topic matches judged independently. The main measure would be how many of the first few clips match the request. I’d also track clips the viewer asked to see less of and report results separately for the three supply scenarios. In a live pilot, I’d look at quick skips and negative feedback after the request.

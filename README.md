@@ -2,11 +2,9 @@
 
 [**Try the live prototype**](https://vivianouyang57.github.io/short-video-recommender/) · [Product decisions](docs/product-case.md) · [Offline results](#what-i-found) · [Run locally](#run-locally)
 
-What should a short-video feed do when someone asks for more of a topic they rarely watch? I built a prototype that compares reordering the existing feed with bringing in candidates from the requested topic. The question came from my work in short-video and livestream operations: users’ past activity doesn’t always tell you what they want right now.
+What should a short-video feed do when someone asks for more of a topic they rarely watch? This project compares reordering the same shortlist with looking for new clips on the requested topic. I chose the problem because of my work in short-video and livestream operations.
 
-Try **A shift in interest**, then **The topic is already in the pool**. Compare which clips can be considered, which are shown, and how much of the feed’s fit to past interests you give up. In the third scenario, there is barely any supply for the requested topic.
-
-The browser scenarios use a simulated catalogue to make those differences visible. The MicroLens-1M study below evaluated the original rankers and reranking; it did not test the new candidate strategy.
+Start with **A shift in interest**, then try **The topic is already in the pool**. How many clips match the new request? How much does the feed move away from past interests?
 
 **20,000 sampled users · 60,015 videos · 6 ranking approaches · 1,000 separate users for the final check**
 
@@ -27,7 +25,7 @@ I compared six rankers, including a PyTorch GRU and a learned fusion gate. I use
 
 I'd start with title-only retrieval. Before tuning the reranker further, I'd check how often the first 200 results contain enough videos about the topics people actually request. Better ordering can't make up for missing candidates.
 
-These are offline results. [MicroLens-1M](https://github.com/westlake-repl/MicroLens) uses comment interactions, not watch histories, and the topic requests were predefined. The analysis measures ranked lists, not engagement or user satisfaction. [Full comparisons and confidence intervals](docs/experiments.md#model-comparison).
+The [MicroLens-1M](https://github.com/westlake-repl/MicroLens) experiments use comment histories and predefined topic requests to evaluate the original rankers and reranking. The demo’s new candidate strategy was not tested on this dataset. [Full comparisons and confidence intervals](docs/experiments.md#model-comparison).
 
 ## Run locally
 

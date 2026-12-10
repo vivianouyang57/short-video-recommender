@@ -59,11 +59,11 @@
         </div>
         <div id="summary" class="diagnosis" role="status" aria-live="polite"></div>
         <div class="lab-comparison" id="comparison"></div>
-        <p class="summary">Each strategy considers up to six candidates and shows four. “Past-interest fit” averages simulated history scores; it does not measure satisfaction or retention.</p>
+        <p class="summary">Each strategy considers up to six clips and shows four. “Past-interest fit” is the average history score of the clips shown.</p>
         <noscript><p class="summary">Enable JavaScript to compare the feeds.</p></noscript>
       </section>
       <section class="evidence" id="findings" aria-labelledby="findings-title">
-        <p class="eyebrow">REAL DATA, SEPARATE EXPERIMENT</p>
+        <p class="eyebrow">MICROLENS-1M · OFFLINE RESULTS</p>
         <h2 id="findings-title">What led me to test the candidate pool</h2>
         <dl>
           <div>
@@ -72,10 +72,10 @@
           </div>
           <div>
             <dt>Reranking has a ceiling</dt>
-            <dd>Only 13 of 120 held-out historical targets reached the top 200 in a validation ablation. That measures retrieval of historical targets, not whether the pool matches a new request.</dd>
+            <dd>The video the user commented on next appeared in the top 200 candidates in only 13 of 120 validation cases. A reranker can’t recover a clip missing from that list.</dd>
           </div>
         </dl>
-        <p>The preference-aware candidate strategy above is a prototype, not an outcome measured on MicroLens-1M. <a href="https://github.com/vivianouyang57/short-video-recommender/blob/main/docs/product-case.md">Read the product decisions and validation plan</a> or <a href="before-after.html">try the original reranking demo</a>.</p>
+        <p><a href="https://github.com/vivianouyang57/short-video-recommender/blob/main/docs/product-case.md">Product decisions and next steps</a> · <a href="before-after.html">Original reranking demo</a></p>
       </section>
     </main>
   </div>
