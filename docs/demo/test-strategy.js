@@ -85,7 +85,7 @@ test("feed lab renders presets, preserves results on a bad request, and resets",
   const context = vm.createContext({ document });
   nodes.scenario.value = "shift";
   nodes.merge.value = "reserved";
-  const scripts = [...html.matchAll(/<script src="demo\/([^"]+)" defer>/g)].map(([, file]) => file);
+  const scripts = [...html.matchAll(/<script src="demo\/([^"?]+)(?:\?[^" ]+)?" defer>/g)].map(([, file]) => file);
   assert.deepEqual(scripts, ["vendor/ranx-rrf.js", "strategy.js", "lab.js"]);
   for (const file of scripts) vm.runInContext(fs.readFileSync(path.join(__dirname, file), "utf8"), context);
   assert.equal(nodes.summary.kids[0].textContent, "The shortlist missed the request");
