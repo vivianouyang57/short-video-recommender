@@ -7,6 +7,7 @@
   <title>Short-Video Feed Lab</title>
   <link rel="stylesheet" href="demo/styles.css">
   <link rel="stylesheet" href="demo/lab.css">
+  <script src="demo/vendor/ranx-rrf.js" defer></script>
   <script src="demo/strategy.js" defer></script>
   <script src="demo/lab.js" defer></script>
 </head>
@@ -55,6 +56,16 @@
             <button type="submit">Compare feeds</button>
             <button type="reset" class="quiet">Reset</button>
             <p class="error" id="error" role="alert" hidden>Choose two different topics.</p>
+            <details class="merge-options">
+              <summary>Candidate merge settings</summary>
+              <label>How to combine the two lists
+                <select id="merge" name="merge">
+                  <option value="reserved">Reserve two places for the request</option>
+                  <option value="rrf">Merge by rank (ranx RRF)</option>
+                </select>
+              </label>
+              <p class="qualifier">Rank fusion combines list positions rather than raw scores. This changes only the third policy.</p>
+            </details>
           </form>
         </div>
         <div id="summary" class="diagnosis" role="status" aria-live="polite"></div>

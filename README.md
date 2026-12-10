@@ -6,6 +6,8 @@ What should a short-video feed do when someone asks for more of a topic they rar
 
 Try **A shift in interest**, then **The topic is already in the pool**. Compare which clips can be considered, which are shown, and how much of the feed’s fit to past interests you give up. In the third scenario, there is barely any supply for the requested topic.
 
+Under **Candidate merge settings**, switch to rank fusion to try a browser port of the MIT-licensed [ranx](https://github.com/AmenRa/ranx) implementation. It combines the history and request lists by position; the final reranker stays the same. [Source and licence](docs/product-case.md#open-source-component).
+
 The browser scenarios use a simulated catalogue to make those differences visible. The MicroLens-1M study below evaluated the original rankers and reranking; it did not test the new candidate strategy.
 
 **20,000 sampled users · 60,015 videos · 6 ranking approaches · 1,000 separate users for the final check**
