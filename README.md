@@ -1,16 +1,21 @@
 # User-Controlled Short-Video Recommendations
 
-I built a short-video recommender that takes two requests: what to show more of, and what to show less of. The idea came from working in short-video and livestream operations. A past interaction is a useful signal, but it can't tell you when someone wants to change what's in their feed.
+[**Open the live demo**](https://vivianouyang57.github.io/short-video-recommender/) · [How it works](#how-it-works) · [Results](#what-i-found) · [Test evidence](docs/testing.md) · [Run locally](#run-locally)
 
-[See the results](#what-i-found) · [Run the demo](#try-the-reranker) · [Explore the implementation](docs/experiments.md)
+I built a short-video recommender that lets people say what they want to see more of and what they want to see less of. The idea came from working in short-video and livestream operations: past interactions tell you what someone did, not necessarily what they want next.
+
+[![Live demo: selecting more travel and less gaming moves a travel clip into the top spot](docs/screenshots/interactive-demo.jpg)](https://vivianouyang57.github.io/short-video-recommender/)
+
+*The browser demo uses six synthetic clips to show how the same candidates move before and after a request. The offline experiments below use MicroLens-1M.*
 
 **20,000 sampled users · 60,015 videos · 6 ranking approaches · 1,000 separate users for the final check**
 
-## What I built
+## How it works
 
-The system finds 200 candidates using recent interactions, video titles and cover images. A second step adjusts their order using the user's “more” and “less” requests and penalises highly similar titles. Keeping these steps separate let me test which changes came from the request and which came from the diversity penalty.
+1. **Rank candidates.** Build a profile from recent interactions and use title and cover similarity to rank the catalogue. The fixed title-and-cover model passes its top 200 to the reranker.
+2. **Apply the request.** Give candidates a higher or lower score based on the requested topics, and reduce the chance of showing titles that closely resemble items already selected.
 
-I compared popularity, a PyTorch GRU, title and cover similarity, fixed fusion and a learned gate. I used frozen Qwen3 embeddings for titles and requests, SigLIP 2 for covers, and a separate MiniLM encoder to score topic alignment.
+I compared six rankers, including a PyTorch GRU and a learned fusion gate. I used frozen Qwen3 embeddings for titles and requests, SigLIP 2 for covers and a separate MiniLM encoder to score topic alignment. See the [scoring rules and ablation](docs/experiments.md#preference-control).
 
 ## What I found
 
@@ -24,9 +29,9 @@ I'd start with title-only retrieval. Before tuning the reranker further, I'd che
 
 These are offline results. [MicroLens-1M](https://github.com/westlake-repl/MicroLens) uses comment interactions, not watch histories, and the topic requests were predefined. The analysis measures ranked lists, not engagement or user satisfaction. [Full comparisons and confidence intervals](docs/experiments.md#model-comparison).
 
-## Try the reranker
+## Run locally
 
-Open [`docs/index.html`](docs/index.html) in a browser from a local copy of the repository. Pick two different topics to see which clips move, leave or enter the top three. No install, GPU or dataset download is needed.
+Open [`docs/index.html`](docs/index.html) from a local copy in your browser. Pick two different topics to see which clips move, leave or enter the top three. No install, GPU or dataset download is needed.
 
 The same example is available on the command line:
 
@@ -34,7 +39,7 @@ The same example is available on the command line:
 python3 demo.py --more travel --less gaming
 ```
 
-This example isolates the ranking logic using synthetic inputs. It runs locally without a GPU, model downloads or dataset access. The full experiment workflow is in the notebooks.
+## Experiment notebooks
 
 | Notebook | What to look at |
 |---|---|
