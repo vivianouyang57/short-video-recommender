@@ -3,10 +3,6 @@
 .intro h1 { max-width: 19ch; }
 #scenario { width: min(100%, 24rem); margin: .25rem 0 .55rem; }
 .scenario-detail { margin-bottom: .9rem; }
-.merge-options { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
-.merge-options summary { cursor: pointer; width: fit-content; }
-.merge-options label { max-width: 24rem; margin: .5rem 0; }
-.merge-options .qualifier { margin-bottom: 0; }
 .diagnosis { padding: .85rem clamp(.9rem, 3vw, 1.6rem); background: #f0efff; border-bottom: 1px solid var(--line); }
 .diagnosis-title { display: block; }
 .diagnosis-detail { color: var(--muted); font-size: .9375rem; }

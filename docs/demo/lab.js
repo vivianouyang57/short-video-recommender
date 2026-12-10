@@ -4,7 +4,6 @@ const form = document.querySelector("#preferences");
 const scenario = document.querySelector("#scenario");
 const more = document.querySelector("#more");
 const less = document.querySelector("#less");
-const merge = document.querySelector("#merge");
 const error = document.querySelector("#error");
 const comparison = document.querySelector("#comparison");
 const summary = document.querySelector("#summary");
@@ -50,7 +49,7 @@ function diagnose(result) {
     return ["Limited by supply", `Only ${result.catalogueMatches} ${more.value} clip is available. It reaches the expanded shortlist, but ${result.retrieve.preferred ? "only one reaches the feed" : "it does not score high enough to reach the feed"}.`];
   }
   if (!result.history.available && result.retrieve.preferred > result.rerank.preferred) {
-    return ["The shortlist missed the request", `${result.catalogueMatches} ${more.value} clips exist, but none reached the history-based pool. The second candidate source puts ${result.retrieve.preferred} in this feed.`];
+    return ["The shortlist missed the request", `${result.catalogueMatches} ${more.value} clips exist, but none reached the history-based pool. Reserving candidate spots for the request puts ${result.retrieve.preferred} in this feed.`];
   }
   if (result.rerank.preferred > result.history.preferred && result.retrieve.preferred === result.rerank.preferred) {
     return ["Reranking is enough here", `The history-based pool already contains ${more.value}. Moving those clips up gives the same wanted-topic count as the second candidate source.`];
@@ -67,13 +66,13 @@ function render() {
   }
   error.hidden = true;
   less.removeAttribute("aria-invalid");
-  const result = feedStrategy.simulate(scenario.value, more.value, less.value, merge.value);
+  const result = feedStrategy.simulate(scenario.value, more.value, less.value);
   const [title, body] = diagnose(result);
   summary.replaceChildren(el("strong", "diagnosis-title", title), el("span", "diagnosis-detail", body));
   comparison.replaceChildren(
     panel("History only", "Past behaviour chooses and orders clips.", result.history),
     panel("Rerank only", "The request can reorder the same shortlist.", result.rerank),
-    panel("Retrieve + rerank", merge.value === "rrf" ? "The two candidate lists are merged by rank." : "The request can also bring in new candidates.", result.retrieve, result.added),
+    panel("Retrieve + rerank", "The request can also bring in new candidates.", result.retrieve, result.added),
   );
 }
 
@@ -86,7 +85,6 @@ function loadPreset() {
 }
 
 scenario.addEventListener("change", loadPreset);
-merge.addEventListener("change", render);
 form.addEventListener("submit", (event) => { event.preventDefault(); render(); });
-form.addEventListener("reset", (event) => { event.preventDefault(); merge.value = "reserved"; loadPreset(); });
+form.addEventListener("reset", (event) => { event.preventDefault(); loadPreset(); });
 loadPreset();

@@ -14,12 +14,6 @@ The prototype holds the candidate budget at six and the feed at four clips. The 
 
 The scores and topic labels in this page are constructed. They show behaviour under controlled inputs, not estimates of viewer behaviour. The 65/35 score and two reserved slots are prototype settings, not optimised production parameters.
 
-## Open-source component
-
-The merge control also runs a browser port of [ranx Reciprocal Rank Fusion](https://github.com/AmenRa/ranx/blob/master/ranx/fusion/rrf.py) and its [CombSUM step](https://github.com/AmenRa/ranx/blob/master/ranx/fusion/comb_sum.py), with the upstream [MIT notice](demo/vendor/ranx-LICENSE.txt). The port uses arrays instead of Python `Run` objects. It takes up to six IDs from each candidate source, sums `1/(60 + position)` for appearances in each list, and keeps the top six distinct IDs. The final reranking rule is unchanged.
-
-In the preset where cooking is already in the pool, the two-slot policy shows two cooking clips and the fusion policy shows three, while past-interest fit drops from 0.88 to 0.85. In the low-supply preset, neither policy produces a design result in the top four. Those are reproducible scenario outcomes, not claims about real users or a reason to select fusion everywhere.
-
 ## What I would measure next
 
 The [offline experiments](experiments.md) compared title, cover and behaviour signals and found no clear new-user gain from adding covers. A separate validation diagnostic also found that only 13 of 120 next historical interactions reached the candidate pool. That is a reason to inspect availability early, not evidence that a new candidate source improves satisfaction.

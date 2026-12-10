@@ -1,7 +1,5 @@
 "use strict";
 
-const mergeRanks = typeof module === "undefined" ? reciprocalRankFusion : require("./vendor/ranx-rrf.js");
-
 const feedStrategy = (() => {
   const poolSize = 6;
   const feedSize = 4;
@@ -31,9 +29,8 @@ const feedStrategy = (() => {
     },
   };
 
-  function simulate(scenario, more, less, merge = "reserved") {
+  function simulate(scenario, more, less) {
     if (!Object.hasOwn(scenarios, scenario)) throw new RangeError("Unknown scenario.");
-    if (merge !== "reserved" && merge !== "rrf") throw new RangeError("Unknown merge policy.");
     if (!Object.hasOwn(library, more) || !Object.hasOwn(library, less) || more === less) {
       throw new RangeError("Choose two different topics.");
     }
@@ -48,12 +45,7 @@ const feedStrategy = (() => {
     const preferredClips = catalogue.filter((clip) => clip.topic === more);
     const shortlist = preferredClips.slice(0, reserved);
     const shortlisted = new Set(shortlist.map(({ id }) => id));
-    const reservedPool = [...shortlist, ...catalogue.filter(({ id }) => !shortlisted.has(id))].slice(0, poolSize);
-    const byId = new Map(catalogue.map(clip => [clip.id, clip]));
-    const toIds = (list) => list.slice(0, poolSize).map(({ id }) => id);
-    const expandedPool = merge === "rrf"
-      ? mergeRanks([toIds(historyPool), toIds(preferredClips)]).slice(0, poolSize).map(id => byId.get(id))
-      : reservedPool;
+    const expandedPool = [...shortlist, ...catalogue.filter(({ id }) => !shortlisted.has(id))].slice(0, poolSize);
     const direction = (clip) => clip.topic === more ? 1 : clip.topic === less ? 0 : .5;
     const score = (clip) => .65 * clip.history + .35 * direction(clip);
     const rerank = (pool) => [...pool].sort((a, b) => score(b) - score(a) || byHistory(a, b)).slice(0, feedSize);

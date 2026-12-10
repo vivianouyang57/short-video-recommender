@@ -6,10 +6,9 @@
   <meta name="description" content="Test when short-video preferences need a different candidate pool rather than a different ranking.">
   <title>Short-Video Feed Lab</title>
   <link rel="stylesheet" href="demo/styles.css">
-  <link rel="stylesheet" href="demo/lab.css?v=rrf-1">
-  <script src="demo/vendor/ranx-rrf.js?v=rrf-1" defer></script>
-  <script src="demo/strategy.js?v=rrf-1" defer></script>
-  <script src="demo/lab.js?v=rrf-1" defer></script>
+  <link rel="stylesheet" href="demo/lab.css?v=feed-2">
+  <script src="demo/strategy.js?v=feed-2" defer></script>
+  <script src="demo/lab.js?v=feed-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#demo">Skip to the lab</a>
@@ -56,16 +55,6 @@
             <button type="submit">Compare feeds</button>
             <button type="reset" class="quiet">Reset</button>
             <p class="error" id="error" role="alert" hidden>Choose two different topics.</p>
-            <details class="merge-options">
-              <summary>Candidate merge settings</summary>
-              <label>How to combine the two lists
-                <select id="merge" name="merge">
-                  <option value="reserved">Reserve two places for the request</option>
-                  <option value="rrf">Merge by rank (ranx RRF)</option>
-                </select>
-              </label>
-              <p class="qualifier">Rank fusion combines list positions rather than raw scores. This changes only the third policy.</p>
-            </details>
           </form>
         </div>
         <div id="summary" class="diagnosis" role="status" aria-live="polite"></div>
