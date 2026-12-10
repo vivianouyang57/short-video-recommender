@@ -50,7 +50,7 @@ test("page handlers render rankings, validate requests and reset the form", () =
   const ids = ["preferences", "more", "less", "error", "before", "after", "active-preference", "summary"];
   const nodes = Object.fromEntries(ids.map((id) => [id, element()]));
   const document = { querySelector: (id) => nodes[id.slice(1)], createElement: element };
-  const html = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
+  const html = fs.readFileSync(path.join(root, "docs/before-after.html"), "utf8");
   for (const id of ids) assert.ok(html.includes(`id="${id}"`), id);
   const scripts = [...html.matchAll(/<script src="([^"]+)" defer>/g)].map((m) => m[1]);
   assert.deepEqual(scripts, ["demo/ranking.js", "demo/demo.js"]);

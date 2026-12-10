@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a user-controlled short-video recommender and see what changes in the ranking.">
+  <title>Short-Video Recommendations | Interactive Demo</title>
+  <link rel="stylesheet" href="demo/styles.css">
+  <script src="demo/ranking.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the demo</a>
+  <div class="shell">
+    <header class="masthead">
+      <a href="index.html">Short-video feed lab</a>
+      <a class="repo-link" href="https://github.com/vivianouyang57/short-video-recommender/tree/main/notebooks">Experiment code</a>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">INTERACTIVE DEMO</p>
+        <h1 id="title">Change what shows up next.</h1>
+        <p>Choose a topic to see more of and one to see less of. Compare the original recommendations with the new order.</p>
+      </section>
+      <section class="workspace" id="demo" aria-labelledby="controls-title">
+        <div class="controls">
+          <div class="section-heading">
+            <h2 id="controls-title">Your preferences</h2>
+            <span class="sample-tag">Synthetic clips</span>
+          </div>
+          <form id="preferences">
+            <label>Show more
+              <select id="more" name="more">
+                <option value="travel" selected>Travel</option>
+                <option value="gaming">Gaming</option>
+                <option value="cooking">Cooking</option>
+              </select>
+            </label>
+            <label>Show less
+              <select id="less" name="less">
+                <option value="travel">Travel</option>
+                <option value="gaming" selected>Gaming</option>
+                <option value="cooking">Cooking</option>
+              </select>
+            </label>
+            <button type="submit">Apply preferences</button>
+            <button type="reset" class="quiet">Reset</button>
+            <p class="error" id="error" role="alert" hidden>Choose two different topics.</p>
+          </form>
+        </div>
+        <div class="comparison">
+          <section class="rank-panel" aria-labelledby="before-title">
+            <h2 id="before-title">Before</h2>
+            <p class="qualifier">Original relevance ranking</p>
+            <ol id="before" class="rank-list"></ol>
+          </section>
+          <section class="rank-panel controlled" aria-labelledby="after-title">
+            <h2 id="after-title">After</h2>
+            <p class="qualifier" id="active-preference">More travel, less gaming</p>
+            <ol id="after" class="rank-list"></ol>
+          </section>
+        </div>
+        <div class="summary" id="summary" role="status" aria-live="polite"></div>
+        <noscript><p class="summary">Enable JavaScript to try the reranker.</p></noscript>
+      </section>
+      <section class="evidence" aria-labelledby="evidence-title">
+        <div>
+          <p class="eyebrow">OFFLINE EVALUATION</p>
+          <h2 id="evidence-title">What held up on real data?</h2>
+        </div>
+        <dl>
+          <div>
+            <dt>Adding cover images</dt>
+            <dd>Both versions found the next interaction in the top 20 for <strong>25 of 1,000</strong> previously unused users. Covers did not show a clear ranking gain over titles alone.</dd>
+          </div>
+          <div>
+            <dt>Adding preference control</dt>
+            <dd>Across <strong>120 predefined requests</strong>, title-topic alignment moved from <strong>−0.0594 to −0.0448</strong>. It improved, but still favoured unwanted topics on average.</dd>
+          </div>
+        </dl>
+        <p>The page above uses made-up clips, not MicroLens videos. The reported MicroLens results measure offline ranking, not user satisfaction. <a href="https://github.com/vivianouyang57/short-video-recommender/blob/main/docs/experiments.md">Read the experiment notes</a>.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

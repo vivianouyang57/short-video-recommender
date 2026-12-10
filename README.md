@@ -1,16 +1,16 @@
-# User-Controlled Short-Video Recommendations
+# Short-Video Feed Lab
 
-[**Open the live demo**](https://vivianouyang57.github.io/short-video-recommender/) · [How it works](#how-it-works) · [Results](#what-i-found) · [Test evidence](docs/testing.md) · [Run locally](#run-locally)
+[**Try the live prototype**](https://vivianouyang57.github.io/short-video-recommender/) · [Product decisions](docs/product-case.md) · [Offline results](#what-i-found) · [Run locally](#run-locally)
 
-I built a short-video recommender that lets people say what they want to see more of and what they want to see less of. The idea came from working in short-video and livestream operations: past interactions tell you what someone did, not necessarily what they want next.
+What should a short-video feed do when someone asks for more of a topic they rarely watch? I built a prototype that compares reordering the existing feed with bringing in candidates from the requested topic. The question came from my work in short-video and livestream operations: users’ past activity doesn’t always tell you what they want right now.
 
-[![Live demo: selecting more travel and less gaming moves a travel clip into the top spot](docs/screenshots/interactive-demo.jpg)](https://vivianouyang57.github.io/short-video-recommender/)
+Try **A shift in interest**, then **The topic is already in the pool**. Compare which clips can be considered, which are shown, and how much of the feed’s fit to past interests you give up. In the third scenario, there is barely any supply for the requested topic.
 
-*The browser demo uses six synthetic clips to show how the same candidates move before and after a request. The offline experiments below use MicroLens-1M.*
+The browser scenarios use a simulated catalogue to make those differences visible. The MicroLens-1M study below evaluated the original rankers and reranking; it did not test the new candidate strategy.
 
 **20,000 sampled users · 60,015 videos · 6 ranking approaches · 1,000 separate users for the final check**
 
-## How it works
+## Offline experiment setup
 
 1. **Rank candidates.** Build a profile from recent interactions and use title and cover similarity to rank the catalogue. The fixed title-and-cover model passes its top 200 to the reranker.
 2. **Apply the request.** Give candidates a higher or lower score based on the requested topics, and reduce the chance of showing titles that closely resemble items already selected.
@@ -31,9 +31,9 @@ These are offline results. [MicroLens-1M](https://github.com/westlake-repl/Micro
 
 ## Run locally
 
-Open [`docs/index.html`](docs/index.html) from a local copy in your browser. Pick two different topics to see which clips move, leave or enter the top three. No install, GPU or dataset download is needed.
+Open [`docs/index.html`](docs/index.html) from a local copy in your browser to compare the three strategies. No install, GPU or dataset download is needed. See [test evidence](docs/testing.md) for the verification steps.
 
-The same example is available on the command line:
+The [original before-and-after demo](docs/before-after.html) also runs on the command line:
 
 ```sh
 python3 demo.py --more travel --less gaming
