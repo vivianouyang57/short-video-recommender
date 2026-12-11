@@ -2,11 +2,11 @@
 
 [**Try the live prototype**](https://vivianouyang57.github.io/short-video-recommender/) · [Product decisions](docs/product-case.md) · [Offline results](#what-i-found) · [Run locally](#run-locally)
 
-What should a short-video feed do when someone asks for more of a topic they rarely watch? This project compares reordering the same shortlist with looking for new clips on the requested topic. I chose the problem because of my work in short-video and livestream operations.
+**Reranking can move a clip up. It can’t bring back a clip that never made the shortlist.** I built this prototype to show when reordering is enough and when the feed needs to find new candidates. The idea came from my work in short-video and livestream operations.
 
-Start with **A shift in interest**, then try **The topic is already in the pool**. How many clips match the new request? How much does the feed move away from past interests?
+Start with **A shift in interest** to compare **reranking the same clips** with **finding new candidates before reranking**. Then try **The topic is already in the pool** to see when reranking alone is enough.
 
-**20,000 sampled users · 60,015 videos · 6 ranking approaches · 1,000 separate users for the final check**
+In the offline study, I compared **six ranking approaches** using **comment interaction sequences from 20,000 sampled users** in [MicroLens-1M](https://github.com/westlake-repl/MicroLens).
 
 ## Offline experiment setup
 
@@ -23,9 +23,9 @@ I compared six rankers, including a PyTorch GRU and a learned fusion gate. I use
 | Can a request change the feed? | Across **120 fixed request cases** on separate users, average title-topic alignment moved from **−0.0594 to −0.0448** after reranking. The shift was in the right direction, but the titles were still closer to the unwanted topics on average. |
 | Does a diversity penalty help? | On **120 validation cases** with the same candidate pools, adding the diversity penalty to preference-only ranking brought the near-duplicate pair rate from **5.52% to 5.34%**. |
 
-I'd start with title-only retrieval. Before tuning the reranker further, I'd check how often the first 200 results contain enough videos about the topics people actually request. Better ordering can't make up for missing candidates.
+I'd start with title-only retrieval. Before tuning the reranker further, I'd check how often the first 200 candidates include enough videos on the requested topic.
 
-The [MicroLens-1M](https://github.com/westlake-repl/MicroLens) experiments use comment histories and predefined topic requests to evaluate the original rankers and reranking. The demo’s new candidate strategy was not tested on this dataset. [Full comparisons and confidence intervals](docs/experiments.md#model-comparison).
+The offline study evaluates the original rankers and reranking with predefined topic requests. The demo’s candidate expansion uses simulated scenarios. [Full comparisons and confidence intervals](docs/experiments.md#model-comparison).
 
 ## Run locally
 
